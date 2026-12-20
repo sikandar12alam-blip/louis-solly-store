@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOUIS SOLLY Fashion Store</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#000;
+ padding:25px 10px;
+ text-align:center;
+ border-bottom:2px solid #c9a34a;
+}
+.logo{
+ font-size:30px;
+ letter-spacing:5px;
+ color:#d6b45c;
+ font-weight:bold;
+}
+.tag{
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:3px;
+}
+.hero{
+ text-align:center;
+ padding:55px 15px;
+ background:#191919;
+}
+h1,.gold{color:#d6b45c}
+.section{
+ padding:25px 14px;
+ text-align:center;
+}
+.products{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:13px;
+}
+.card{
+ background:#202020;
+ border:1px solid #9d7b35;
+ padding:16px 10px;
+ border-radius:8px;
+}
+.card h3{color:#d6b45c}
+.price{font-size:20px}
+select{
+ width:100%;
+ padding:10px;
+ margin:7px 0;
+ background:#111;
+ color:white;
+ border:1px solid #c9a34a;
+ border-radius:5px;
+}
+button{
+ background:#c9a34a;
+ color:#000;
+ border:0;
+ padding:12px;
+ border-radius:5px;
+ font-weight:bold;
+ width:100%;
+ margin-top:8px;
+}
+#cart{
+ background:#202020;
+ padding:20px;
+ margin:15px;
+ border:1px solid #c9a34a;
+ border-radius:8px;
+}
+footer{
+ background:#000;
+ text-align:center;
+ padding:25px;
+ color:#c9a34a;
+ margin-top:25px;
+}
+@media(max-width:350px){
+ .products{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">LOUIS SOLLY</div>
+<div class="tag">LUXURY FASHION COLLECTION</div>
+</header>
+
+<div class="hero">
+<h1>STYLE YOUR LIFE</h1>
+<p>Premium Fashion For Everyone</p>
+<p class="gold">MEN'S & WOMEN'S COLLECTION</p>
+</div>
+
+<div class="section">
+<h2 class="gold">MEN'S COLLECTION</h2>
+<div class="products">
+
+<div class="card">
+<h3>Men's Shirt</h3>
+<p class="price">₹999</p>
+<select id="m1">
+<option value="">Select Size</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option>
+<option>XXL</option><option>3XL</option>
+</select>
+<select id="c1">
+<option value="">Select Chest Size</option>
+<option>34 Inch</option><option>36 Inch</option>
+<option>38 Inch</option><option>40 Inch</option>
+<option>42 Inch</option><option>44 Inch</option>
+</select>
+<button onclick="add('Men Shirt',999,'m1','c1')">ADD TO CART</button>
+</div>
+
+<div class="card">
+<h3>Men's Suit</h3>
+<p class="price">₹2999</p>
+<select id="m2">
+<option value="">Select Size</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option>
+<option>XXL</option><option>3XL</option>
+</select>
+<select id="c2">
+<option value="">Select Chest Size</option>
+<option>34 Inch</option><option>36 Inch</option>
+<option>38 Inch</option><option>40 Inch</option>
+<option>42 Inch</option><option>44 Inch</option>
+</select>
+<button onclick="add('Men Suit',2999,'m2','c2')">ADD TO CART</button>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2 class="gold">WOMEN'S COLLECTION</h2>
+<div class="products">
+
+<div class="card">
+<h3>Women's Dress</h3>
+<p class="price">₹1499</p>
+<select id="w1">
+<option value="">Select Size</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option>
+<option>XXL</option><option>3XL</option>
+</select>
+<select id="wc1">
+<option value="">Select Chest Size</option>
+<option>34 Inch</option><option>36 Inch</option>
+<option>38 Inch</option><option>40 Inch</option>
+<option>42 Inch</option><option>44 Inch</option>
+</select>
+<button onclick="add('Women Dress',1499,'w1','wc1')">ADD TO CART</button>
+</div>
+
+<div class="card">
+<h3>Women's Top</h3>
+<p class="price">₹799</p>
+<select id="w2">
+<option value="">Select Size</option>
+<option>S</option><option>M</option>
+<option>L</option><option>XL</option>
+<option>XXL</option><option>3XL</option>
+</select>
+<select id="wc2">
+<option value="">Select Chest Size</option>
+<option>34 Inch</option><option>36 Inch</option>
+<option>38 Inch</option><option>40 Inch</option>
+<option>42 Inch</option><option>44 Inch</option>
+</select>
+<button onclick="add('Women Top',799,'w2','wc2')">ADD TO CART</button>
+</div>
+
+</div>
+</div>
+
+<div id="cart">
+<h2 class="gold">YOUR SHOPPING CART</h2>
+<div id="items">Your cart is empty.</div>
+<h3 id="total">Total: ₹0</h3>
+<button onclick="order()">ORDER ON WHATSAPP</button>
+</div>
+
+<footer>
+LOUIS SOLLY © 2026<br><br>
+LUXURY IN EVERY DETAIL
+</footer>
+
+<script>
+let cart=[];
+
+function add(name,price,sizeId,chestId){
+ let size=document.getElementById(sizeId).value;
+ let chest=document.getElementById(chestId).value;
+
+ if(!size || !chest){
+  alert("Please select size and chest size!");
+  return;
+ }
+
+ cart.push({name,price,size,chest});
+ showCart();
+ alert("Product added successfully!");
+}
+
+function showCart(){
+ let html="";
+ let total=0;
+
+ cart.forEach((p,i)=>{
+  total+=p.price;
+  html+=`<p>${p.name} - ₹${p.price}<br>
+  Size: ${p.size}<br>
+  Chest: ${p.chest}<br>
+  <button onclick="removeItem(${i})">REMOVE</button></p>`;
+ });
+
+ document.getElementById("items").innerHTML=
+ html || "Your cart is empty.";
+ document.getElementById("total").innerText=
+ "Total: ₹"+total;
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ showCart();
+}
+
+function order(){
+ if(cart.length===0){
+  alert("Your cart is empty!");
+  return;
+ }
+
+ let msg="Hello LOUIS SOLLY! My order:\n";
+ let total=0;
+
+ cart.forEach(p=>{
+  msg+=p.name+" - Rs."+p.price+
+  ", Size: "+p.size+
+  ", Chest: "+p.chest+"\n";
+  total+=p.price;
+ });
+
+ msg+="Total: Rs."+total;
+
+ window.open(
+ "https://wa.me/918745920468?text="+
+ encodeURIComponent(msg),
+ "_blank"
+ );
+}
+</script>
+
+</body>
+</html>
